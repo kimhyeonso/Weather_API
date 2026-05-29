@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+    <link rel="stylesheet" href="./reset.css">
+    <style>
+        @font-face {
+            font-family: 'FlowerShopSYoungestDaughter';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/SangSangYoungestDaughter.woff') format('woff');
+            font-weight: normal;
+            font-display: swap;
+        }
+
+        .wrap {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background-image: url(./image/bg.png);
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .outbox {
+            width: min(1400px, 80%);
+            height: min(900px, 80%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gnb {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 20px;
+            padding: 10px;
+            flex-shrink: 0;
+        }
+
+        .gnb li {
+            position: relative;
+            flex: 1;
+            height: 180px;
+            cursor: pointer;
+        }
+
+        .gnb .imgBox {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            border-radius: 20px;
+            transition: all .3s;
+        }
+
+        .gnb .imgBox:hover {
+            transform: translate(-10px, -10px);
+        }
+
+        .gnb .imgBox img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            margin: 0 auto;
+            opacity: .7;
+            display: block;
+        }
+
+        .gnb .imgBox:hover img {
+            opacity: 1;
+        }
+
+        .gnb .imgBox:hover p {
+            display: block;
+        }
+
+        .gnb p {
+            display: none;
+            font-family: 'FlowerShopSYoungestDaughter';
+            font-weight: normal;
+            font-size: clamp(16px, 4vw, 28px);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        /* 날씨 표시 영역 */
+        .weather {
+            flex: 1;
+            margin: 0 auto 20px;
+            width: 70%;
+            border-radius: 20px;
+            overflow: hidden;
+            background-position: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+            display: none;
+            position: relative;
+        }
+
+        .weather.on {
+            display: block;
+        }
+
+        .weather01 { background-image: url(./image/seoul.jpg); }
+        .weather02 { background-image: url(./image/gyeonggi-do.jpg); }
+        .weather03 { background-image: url(./image/Gangwon-do.jpg); }
+        .weather04 { background-image: url(./image/Chungcheongnam-do.jpg); }
+        .weather05 { background-image: url(./image/Chungcheongbuk-do.jpg); }
+
+        .weatherIn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px 60px;
+            background-color: rgba(255, 255, 255, .7);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .weatherIn ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .weatherIn li p:nth-child(1) { 
+            font-size: 18px; 
+            color: #555; }
+
+        .weatherIn li p:nth-child(2) { 
+            font-size: 28px; 
+            font-weight: bold; 
+        }
+
+        .weatherIn img {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+        }
+
+        .gnb li.on .imgBox img { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="outbox">
+            <ul class="gnb">
+                <li>
+                    <div class="imgBox">
+                        <img src="./image/seoul_ma.png" alt="서울이미지">
+                        <p>서울</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="imgBox">
+                        <img src="./image/gyeonggi-do_ma.png" alt="경기도이미지">
+                        <p>경기도</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="imgBox">
+                        <img src="./image/Gangwon-do_ma.png" alt="강원도이미지">
+                        <p>강원도</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="imgBox">
+                        <img src="./image/Chungcheongnam-do_ma.png" alt="충청남도이미지">
+                        <p>충청남도</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="imgBox">
+                        <img src="./image/Chungcheongbuk-do_ma.png" alt="충청북도이미지">
+                        <p>충청북도</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="weather weather01 on">
+                <div class="weatherIn">
+                    <img class="con" src="" alt="날씨아이콘">
+                    <div class="dis"></div>
+                </div>
+            </div>
+            <div class="weather weather02">
+                <div class="weatherIn">
+                    <img class="con" src="" alt="날씨아이콘">
+                    <div class="dis"></div>
+                </div>
+            </div>
+            <div class="weather weather03">
+                <div class="weatherIn">
+                    <img class="con" src="" alt="날씨아이콘">
+                    <div class="dis"></div>
+                </div>
+            </div>
+            <div class="weather weather04">
+                <div class="weatherIn">
+                    <img class="con" src="" alt="날씨아이콘">
+                    <div class="dis"></div>
+                </div>
+            </div>
+            <div class="weather weather05">
+                <div class="weatherIn">
+                    <img class="con" src="" alt="날씨아이콘">
+                    <div class="dis"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+     
+    <script>
+        const API_KEY = '8934015f4c27f619697464dcfdcf6ba9';
+
+        
+        const cityList = ["Seoul", "Suwon", "Gangneung", "Cheonan", "Cheongju"];
+
+        const menuList = document.querySelectorAll(".gnb li");
+        const weatherBoxes = document.querySelectorAll(".weather"); 
+        
+        async function getWeather(cityname, index) {
+            try {
+                let res = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${cityname}&appid=${API_KEY}&units=metric&lang=kr`
+                );
+                let data = await res.json();
+
+                // 해당 index의 날씨 박스 안에서만 요소 찾기
+                const box = weatherBoxes[index];
+                const dis = box.querySelector(".dis");
+                const con = box.querySelector(".con");
+
+                dis.innerHTML = `
+                    <ul>
+                        <li>
+                            <p>오늘의 날씨</p>
+                            <p>${data.main.temp}℃</p>
+                        </li>
+                        <li>
+                            <p>오늘의 풍속</p>
+                            <p>${data.wind.speed} m/s</p>
+                        </li>
+                        <li>
+                            <p>상태</p>
+                            <p>${data.weather[0].description}</p>
+                        </li>
+                    </ul>`;
+
+                const icon = data.weather[0].icon;
+                con.setAttribute('src', `https://openweathermap.org/img/wn/${icon}@2x.png`);
+
+            } catch (e) {
+                console.error("날씨 불러오기 실패:", e);
+            }
+        }
+
+        // ✅ 클릭 시 해당 날씨 박스만 active로 전환
+        menuList.forEach((menu, index) => {
+            menu.addEventListener("click", () => {
+
+                // 모든 박스 숨기고 active 제거
+                weatherBoxes.forEach(box => box.classList.remove("on"));
+                menuList.forEach(m => m.classList.remove("on"));
+
+                // 클릭한 것만 활성화
+                weatherBoxes[index].classList.add("on");
+                menu.classList.add("on");
+
+                // 아직 데이터 없으면 fetch (dis가 비어있으면)
+                const dis = weatherBoxes[index].querySelector(".dis");
+                if (!dis.innerHTML.trim()) {
+                    getWeather(cityList[index], index);
+                }
+            });
+        });
+
+        getWeather(cityList[0], 0);
+    </script>
+
+</body>
+</html>
